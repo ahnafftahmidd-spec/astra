@@ -1,4 +1,4 @@
-# ASTRA V4 - Autonomous Space Power System (tabletop demonstrator)
+# ASTRA - Autonomous Space Power System (tabletop demonstrator)
 
 CubeSat-inspired bus with two manually folding 4-panel solar wings, modular electronics trays,
 and an optional tilt tracking head. Parametric OpenSCAD source, FDM-printable parts.

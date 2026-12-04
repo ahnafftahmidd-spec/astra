@@ -16,7 +16,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: astra-v4-stl-and-report
+          name: astra-stl-and-report
           path: |
             STL/*.stl
             Documentation/Validation_Report.txt

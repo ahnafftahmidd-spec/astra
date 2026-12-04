@@ -1,4 +1,4 @@
-# Assembly outline
+# ASTRA assembly outline
 1. Print and test `hinge_test`; tune `move_clear` / `knuckle_gap`.
 2. Press heat-set inserts into the bus corner posts (lid) and fit M3 self-tap bosses on wall.
 3. Mount boards on trays (hole patterns are NOT modelled yet - drill/measure to your boards).
