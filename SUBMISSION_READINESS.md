@@ -1,44 +1,38 @@
-# ASTRA Design Submission Readiness
+# ASTRA submission checklist
 
-**Submission target:** Design Submission  
-**Repository:** https://github.com/ahnafftahmidd-spec/astra  
-**Status:** In preparation — not yet a complete submission package.
+**Submission type:** Design Submission  
+**Status:** Still in progress
 
-This file is a truthful hand-off checklist. A checked item means the corresponding evidence has actually been added or verified. Do not treat planned parts, untested CAD, or empty media folders as completed work.
+This is my checklist for the files and checks I still need before submitting ASTRA.
 
-## Present in the repository
+## Already in the repository
 
-- [x] Parametric OpenSCAD source files are present in `CAD/`.
-- [x] One full-assembly STL is present: `STL/astra_v4_premium_nopodium.stl`.
-- [x] Preliminary assembly guide is present.
-- [x] Starting-point print settings are documented.
-- [x] Open design issues and assumptions are documented.
-- [x] AI usage disclosure is present at the repository root.
-- [x] Preliminary BOM CSV now includes product links and cart-derived prices.
+- [x] OpenSCAD source files
+- [x] Full-assembly STL
+- [x] Assembly outline and print settings
+- [x] Parts list and fastener schedule
+- [x] Electronics planning document
+- [x] List of known issues
+- [x] AI use disclosure
 
-## Required work before submission
+## Still to do
 
-- [ ] Open and compile the current top-level OpenSCAD design in OpenSCAD; record the exact version and any warnings/errors.
-- [ ] Resolve and document the export-script/source mismatch before relying on automated part exports.
-- [ ] Export individual printable parts and add them to `STL/`.
-- [ ] Provide STEP files for each modeled part if available. OpenSCAD source and STL do not substitute for STEP files when the submission asks for STEP.
-- [ ] Confirm with the Fallen organizers whether the editable OpenSCAD source is acceptable as the assembly source, or provide an accepted native assembly file / Onshape link.
-- [ ] Add real screenshots/renders of the full assembly, PCB (if one exists), and schematic/wiring diagram (if one exists) to `Renders/`.
-- [ ] Confirm the BOM quantities, current prices, and whether each item is already owned or still to be purchased.
-- [ ] Add missing hardware, fasteners, wiring, power distribution, connectors, and fabrication costs to the BOM after the design is finalized.
-- [ ] Add firmware/source code if firmware is part of the design. If no firmware is developed for this iteration, say so explicitly in the submission.
-- [ ] Test the mechanical design: hinge fit, folding motion, clearances, servo mounting, board fit, cable routing, and stability.
-- [ ] Update the README with genuine project screenshots and a clear explanation of what has and has not been tested.
+- [ ] Open the main OpenSCAD file, compile it, and fix any errors.
+- [ ] Check the export script. It currently points to a different CAD file from the no-podium assembly.
+- [ ] Export and check the individual printable parts.
+- [ ] Check whether the submission accepts OpenSCAD as the editable CAD source. Provide STEP files or another accepted format if required.
+- [ ] Add clear screenshots of the actual CAD model.
+- [ ] Finish the wiring diagram and verify the power connections.
+- [ ] Check the BOM quantities, prices, and which parts I already own.
+- [ ] Test the hinge, folding movement, clearances, board fit, and servo mounting.
+- [ ] Update this checklist after those checks are complete.
 
-## Electronics evidence
+## Electronics status
 
-The repository currently does not contain a KiCad project, PCB layout, schematic, or firmware directory. Do not claim these exist. If the electronics are wired using modules rather than a custom PCB, add a real wiring diagram and explain that no custom PCB is included in this iteration. If a PCB is planned, add the native design files and Gerbers when they exist.
+There is no custom PCB, PCB layout, Gerber file, or firmware in this repository right now. The electronics document is a plan, not a finished wiring design. If I use breakout modules instead of a custom PCB, I need to show the actual wiring clearly.
 
 ## AI disclosure
 
-- [x] `AI_DISCLOSURE.md` exists and is linked from the README.
-- [ ] In the submission form, tick **I used AI on this project** and describe the actual uses accurately.
+The AI use disclosure is in the repository and linked from the README. I will also mark AI use in the submission form and describe it accurately.
 
-## Final review
-
-Only mark the project ready after the source has been compiled, the final design evidence is present, and the creator has checked every statement in the submission form. This checklist does not certify that the design works or that it has been physically built.
+I will only mark ASTRA as ready after I have checked the CAD, electronics information, and submission files myself.
