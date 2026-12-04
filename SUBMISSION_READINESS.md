@@ -1,21 +1,30 @@
 # ASTRA submission readiness
 
-**Status: not yet submission-complete.** The repository structure and automated mesh-validation workflow have been improved, but several items require a physical build or the competition's exact rules.
+**Status: not yet submission-complete.** The repository now documents the CAD screenshots, the absence of a PCB, the USD BOM conversion, and an automated per-part STEP export pipeline. The STEP pipeline still needs a successful Actions run before its outputs can be treated as verified.
 
 ## Repository and documentation
 
 - [x] Public repository and main branch confirmed.
-- [x] README rewritten to describe the project, source layout, build process, limitations, and AI disclosure.
-- [x] Known open issues separated into mechanical, electrical, and submission checks.
-- [x] GitHub Actions now exports the no-podium assembly as well as the individual part files.
-- [x] STL validation now requires the final assembly export and records mesh properties.
-- [x] Git ignore rules allow the specifically named final assembly STL to be committed.
+- [x] README includes the available CAD screenshots.
+- [x] README clearly states that no custom PCB exists yet.
+- [x] README clearly states that no pin-accurate schematic exists yet.
+- [x] BOM uses USD columns and records the exchange-rate basis for the converted total.
+- [x] GitHub Actions includes a FreeCAD-based STEP export for 13 individual modeled parts.
+- [ ] Confirm the Actions run successfully creates and verifies all 13 STEP files.
 - [x] MIT license is present.
+
+## CAD exports
+
+- [x] OpenSCAD source files for the assembly and individual modeled parts are in `CAD/`.
+- [x] STEP export macro added at `scripts/export_step.FCMacro`.
+- [ ] Download and inspect the STEP artifact from a successful Actions run.
+- [ ] Confirm the STEP files open correctly in a separate CAD application.
+- [ ] Confirm whether the submission accepts faceted STEP geometry; these are mesh-derived STEP exports, not native parametric solids.
 
 ## Final assembly file
 
 - [x] Separately supplied candidate STL inspected: 28,250 triangles, 1310 × 180.7 × 201 mm, watertight, consistent winding.
-- [ ] Commit the candidate file to `STL/astra_v4_premium_nopodium_FINAL.stl`. The GitHub connection used for this documentation update cannot transfer the binary attachment, so this file is still missing from the repository.
+- [ ] Commit the candidate file to `STL/astra_v4_premium_nopodium_FINAL.stl`. The GitHub connection used for this documentation update cannot transfer the binary attachment, so this exact file is still missing from the repository.
 - [ ] Confirm the committed file's GitHub download works and the workflow validates that exact committed export.
 
 ## Mechanical and electrical verification
@@ -25,13 +34,15 @@
 - [ ] Print and test the hinge.
 - [ ] Verify actual component dimensions and mounting.
 - [ ] Complete tray retention, lock-bar holes, and connector access.
-- [ ] Complete a pin-accurate wiring diagram and power-system verification.
+- [ ] Design and document a custom PCB only if the final architecture requires one.
+- [ ] Complete a pin-accurate wiring schematic and power-system verification.
 - [ ] Test the physical assembly before describing it as a working prototype.
 
 ## Presentation and submission
 
-- [ ] Add genuine CAD renders / screenshots to `Renders/`.
-- [ ] Add a wiring diagram if required by the submission.
+- [x] Add the available CAD screenshots to the README.
+- [ ] Add genuine PCB images only if a PCB is designed.
+- [ ] Add a verified wiring schematic when the wiring is finalized.
 - [ ] Review BOM pricing and component availability.
 - [ ] Check the actual competition brief for required file formats, documentation, AI disclosure, and deadlines.
 - [ ] Create a tagged GitHub release after the final binary and checks are complete.
