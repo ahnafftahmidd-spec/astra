@@ -1,9 +1,12 @@
-# ASTRA assembly outline
-1. Print and test `hinge_test`; tune `move_clear` / `knuckle_gap`.
-2. Press heat-set inserts into the bus corner posts (lid) and fit M3 self-tap bosses on wall.
-3. Mount boards on trays (hole patterns are NOT modelled yet - drill/measure to your boards).
-4. Tray A on the corner-post ledges, tray B on the 5 pillars; route cables via tray slots.
-5. Assemble each wing: interleave knuckles, push 3 mm pin through, add retaining caps.
-6. Set root pins (bus side) and attach wings; swing wings down and fit stow clips.
-7. Lid on with 4x M3.
-8. Optional: tracking head - fit servo in cradle, attach horn adapter to right pivot ear, M3 bolt left.
+# ASTRA assembly guide
+
+This is the current assembly order from the CAD design. Some mounting details still need to be checked against the real parts.
+
+1. Print the hinge test first. Check the fit and adjust `move_clear` or `knuckle_gap` if needed.
+2. Fit the heat-set inserts in the bus corner posts for the lid.
+3. Mount the electronics on the trays. The board hole patterns are not modelled yet, so measure the boards before drilling or making mounts.
+4. Place tray A on the corner-post ledges and tray B on the five pillars. Route the cables through the tray slots.
+5. Build each wing by lining up the hinge knuckles and fitting the 3 mm pins.
+6. Attach the wings to the bus and check that they fold down. Fit the stow clips.
+7. Fit the lid using four M3 screws.
+8. The tracking head is shown in the CAD, but its fit and movement still need to be tested.
