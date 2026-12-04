@@ -1,0 +1,8 @@
+fastener,qty,use
+M3 x 8 screw + heat-set insert,4,lid to corner posts
+M3 x 30 bolt,2,elevation pivot (left bolt / right servo horn adapter)
+M3 x 10 self-tap,2,stow clips to wall bosses
+M2 x 6 self-tap,32,panel retention clips (4 holes per frame x 8 frames)
+M2 x 6,12,lock bars across hinges (frame rim holes not yet modelled)
+M3 rod or cut bolt 3.0mm x 70,8,hinge pins (3 per wing = 6) + root pins (2)
+M2 standoffs/screws,~20,board mounting (hole patterns not yet modelled)

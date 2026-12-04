@@ -1,0 +1,4 @@
+STL/*.stl
+*.png
+!Renders/.gitkeep
+.DS_Store

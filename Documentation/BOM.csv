@@ -1,0 +1,9 @@
+item,qty,approx_price_bdt,notes
+Raspberry Pi Pico 2 (RP2350) board,1,1650,main controller
+ESP32-S3 CAM N16R8,1,1665,camera + wifi
+MG996R 180deg servo,2,354 each,tracking (only 1 used by tilt head; 2nd for azimuth if re-added)
+PCA9685 16ch PWM driver,1,450,servo PWM
+INA219 current sensor,2,911 each,power monitoring
+Solar Power Manager Module D,1,2150,6-24V input
+6V 160mA mini solar panel 110x60mm,8,250 each,measure real thickness
+BH1750 light sensor,1,optional,lid window at (55,45)
