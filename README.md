@@ -39,3 +39,9 @@ and an optional tilt tracking head. Parametric OpenSCAD source, FDM-printable pa
 - Elevation axis runs along X (wing span) so tilting does not drop the wing tips.
 - Hinges: alternating axis side gives accordion stacking; M3 pin through printed knuckles.
 - Dimensions marked ASSUMED are not verified against your hardware.
+
+## AI Usage Disclosure
+
+AI tools assisted with research, CAD development and design iterations, website/3D viewer development, debugging, and documentation. I defined ASTRA's goals and requirements, directed the iterations, made project and component decisions, and am responsible for reviewing and verifying the final work. AI-assisted outputs are not assumed to be correct and must be checked against the actual hardware and project requirements.
+
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) for the full disclosure.
