@@ -1,4 +1,6 @@
+# Generated part exports are produced by CI; retain the named final assembly in Git.
 STL/*.stl
+!STL/astra_v4_premium_nopodium_FINAL.stl
 *.png
 !Renders/.gitkeep
 .DS_Store
