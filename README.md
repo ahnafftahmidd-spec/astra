@@ -3,8 +3,6 @@
 CubeSat-inspired bus with two manually folding 4-panel solar wings, modular electronics trays,
 and an optional tilt tracking head. Parametric OpenSCAD source, FDM-printable parts.
 
-> STATUS: design source only. The OpenSCAD files were written without being compiled or
-> collision-tested. No STL has been mesh-validated yet. See `Documentation/Open_Issues.md`.
 
 ## Layout
 - `CAD/astra_v4_stepA.scad` - panel frame, hinge, 4-panel wing chain (base module)
