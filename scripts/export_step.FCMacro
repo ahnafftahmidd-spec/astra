@@ -1,0 +1,76 @@
+# ASTRA per-part STEP export macro for FreeCAD.
+# Run from repository root after scripts/export_stl.sh:
+#   xvfb-run -a freecadcmd scripts/export_step.FCMacro
+#
+# These STEP files are faceted BREP conversions of the exported STL meshes.
+# They preserve the mesh geometry but are not parametric, feature-history CAD solids.
+
+import os
+import sys
+import FreeCAD as App
+import Part
+import Mesh
+
+ROOT = os.getcwd()
+STL_DIR = os.path.join(ROOT, "STL")
+STEP_DIR = os.path.join(ROOT, "STEP")
+os.makedirs(STEP_DIR, exist_ok=True)
+
+PARTS = [
+    "panel_root", "panel_mid", "panel_tip", "hinge_test",
+    "bus_shell", "bus_lid", "tray_a", "tray_b",
+    "tracking_head", "base", "stow_clip", "lock_bar", "bezel",
+]
+
+failed = []
+created = []
+
+for name in PARTS:
+    stl_path = os.path.join(STL_DIR, name + ".stl")
+    step_path = os.path.join(STEP_DIR, name + ".step")
+    if not os.path.isfile(stl_path):
+        failed.append(name + ": missing STL")
+        continue
+
+    doc = App.newDocument("ASTRA_" + name)
+    try:
+        mesh = Mesh.Mesh(stl_path)
+        if mesh.CountFacets == 0:
+            raise RuntimeError("STL contains no facets")
+
+        shape = Part.Shape()
+        shape.makeShapeFromMesh(mesh.Topology, 0.05)
+        if shape.isNull():
+            raise RuntimeError("FreeCAD could not create a shape from the mesh")
+
+        obj = doc.addObject("PartDesign::Feature", "FacetedPart")
+        obj.Label = name
+        obj.Shape = shape
+        doc.recompute()
+        Part.export([obj], step_path)
+
+        if not os.path.isfile(step_path) or os.path.getsize(step_path) < 100:
+            raise RuntimeError("STEP export missing or unexpectedly small")
+        with open(step_path, "r", errors="ignore") as stream:
+            header = stream.read(200)
+        if "ISO-10303-21" not in header:
+            raise RuntimeError("Output does not have a STEP Part 21 header")
+
+        created.append(name)
+        print("STEP_OK " + name + " " + str(os.path.getsize(step_path)))
+    except Exception as exc:
+        failed.append(name + ": " + str(exc))
+        print("STEP_FAIL " + name + ": " + str(exc))
+    finally:
+        App.closeDocument(doc.Name)
+
+report = os.path.join(ROOT, "STEP", "EXPORT_REPORT.txt")
+with open(report, "w") as stream:
+    stream.write("ASTRA per-part STEP export report\n")
+    stream.write("Format: faceted STEP BREP converted from STL meshes\n")
+    stream.write("Created: " + ", ".join(created) + "\n")
+    stream.write("Failed: " + ("; ".join(failed) if failed else "none") + "\n")
+
+if failed:
+    raise RuntimeError("STEP export incomplete: " + "; ".join(failed))
+print("STEP_EXPORT_COMPLETE " + str(len(created)))
