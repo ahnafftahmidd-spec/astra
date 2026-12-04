@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# Export each printable part to STL. Requires openscad on PATH.
-set -e
+# Export the preferred no-podium assembly and individual printable parts.
+# Requires OpenSCAD on PATH.
+set -euo pipefail
 cd "$(dirname "$0")/.."
-SRC=CAD/astra_v4_premium.scad
+
 mkdir -p STL
-for p in panel_root panel_mid panel_tip hinge_test bus_shell bus_lid tray_a tray_b \
-         tracking_head base stow_clip lock_bar bezel; do
-  echo "exporting $p"
-  openscad -q -D "part=\"$p\"" -D fold=0 -D root_fold=0 -D show_panels=false -o "STL/$p.stl" "$SRC"
+
+echo "Exporting final no-podium assembly"
+openscad -q -o "STL/astra_v4_premium_nopodium_FINAL.stl" "CAD/astra_v4_premium_nopodium.scad"
+
+SRC="CAD/astra_v4_premium.scad"
+for part in panel_root panel_mid panel_tip hinge_test bus_shell bus_lid tray_a tray_b \
+            tracking_head base stow_clip lock_bar bezel; do
+  echo "Exporting ${part}"
+  openscad -q -D "part=\"${part}\"" -D fold=0 -D root_fold=0 \
+    -D show_panels=false -o "STL/${part}.stl" "$SRC"
 done
-echo "done. now run: python3 scripts/validate_stl.py"
+
+echo "All requested STL exports completed."
