@@ -1,18 +1,16 @@
-# Media and Evidence Checklist
+# ASTRA project images
 
-Store original, genuine project images in this folder. Do not use concept art or generated images as evidence of a completed physical build.
+I still need to add clear images of the CAD design to this folder.
 
-Suggested filenames:
+The useful views to include are:
 
-- `full_assembly.png` — complete CAD assembly, clearly showing the whole design.
-- `folded_configuration.png` — folded/stowed configuration.
-- `deployed_configuration.png` — deployed configuration.
-- `electronics_layout.png` — actual electronics arrangement or CAD representation, clearly labelled.
-- `wiring_diagram.png` — actual schematic/wiring diagram.
-- `pcb_3d.png` — only if a PCB exists.
-- `detail_hinge.png` — close-up of hinge and folding mechanism.
-- `final_build_01.jpg` — actual physical build photographs, only for a Build Submission.
+- Full assembly
+- Folded solar wings
+- Deployed solar wings
+- Hinge detail
+- Electronics layout
+- Wiring diagram
 
-For each image, add a short caption in the README explaining whether it is a CAD render, a wiring diagram, or a photograph of a physical prototype.
+Label each image so it is clear whether it is a CAD screenshot, a wiring diagram, or a photo of a real build. Do not label a CAD screenshot as a physical prototype photo.
 
-**Current status:** no project screenshots or renders were present in this folder when this checklist was added. Add genuine evidence before submission.
+There are no project screenshots or renders in this folder yet.
