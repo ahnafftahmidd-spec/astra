@@ -1,10 +1,9 @@
-ASTRA preliminary BOM
-Component	Quantity	Unit price	Subtotal
-Raspberry Pi Pico 2 (RP2350)	1	৳1,650	৳1,650
-ESP32-S3 CAM N16R8	1	৳1,665	৳1,665
-MG996R servo	2	৳354	৳708
-PCA9685 servo driver	1	৳450	৳450
-INA219 power sensor	2	৳911	৳1,822
-Solar Power Manager D	1	৳2,150	৳2,150
-6V 160mA solar panel	8	৳250	৳2,000
-Total	16		৳10,445
+Item,Component,Quantity,Unit Price (BDT),Subtotal (BDT),Supplier,Product URL,Ownership Status,Notes
+1,"Raspberry Pi Pico 2 compatible RP2350 development board (USB-C)",1,1650,1650,Robotics Bangladesh,https://store.roboticsbd.com/raspberry-pi/4358-raspberry-pi-pico-2-compatible-development-board-rp2350-microcontroller-usb-type-c-robotics-bangladesh.html,Not confirmed,"Listed in user-provided shopping cart"
+2,"ESP32-S3 CAM N16R8 development board with camera",1,1665,1665,Robotics Bangladesh,https://store.roboticsbd.com/internet-of-things-iot/2765-esp32-s3-cam-development-board-wifi-bluetooth-module-n16r8-with-camera-robotics-bangladesh.html,Not confirmed,"Listed in user-provided shopping cart"
+3,"MG996R 180-degree servo motor",2,354,708,Robotics Bangladesh,https://store.roboticsbd.com/motor/34-servo-motor-mg996r-180-degree-rotation-robotics-bangladesh.html,Not confirmed,"Quantity and subtotal inferred from cart line total"
+4,"PCA9685 16-channel 12-bit PWM/servo driver",1,450,450,Robotics Bangladesh,https://store.roboticsbd.com/motor-driver/3457-pca9685-16-channel-12-bit-pwmservo-driver-robotics-bangladesh.html,Not confirmed,"Listed in user-provided shopping cart"
+5,"INA219 current, voltage and power sensor module",2,911,1822,Robotics Bangladesh,https://store.roboticsbd.com/current/4094-ina219-current-voltage-and-power-sensor-module-stemma-qt-qwiic-compatible-robotics-bangladesh.html,Not confirmed,"Quantity and subtotal inferred from cart line total"
+6,"Solar Power Manager Module (D), 6V-24V solar panel input",1,2150,2150,Robotics Bangladesh,https://store.roboticsbd.com/solar-panel/3114-solar-power-manager-module-d-supports-6v24v-solar-panel-robotics-bangladesh.html,Not confirmed,"Listed in user-provided shopping cart"
+7,"6V 160mA 0.96W mini solar panel, 110 x 60 mm",8,250,2000,Robotics Bangladesh,https://store.roboticsbd.com/solar-panel/2993-mini-solar-panel-cell-6v-160ma-096w-110mm-x-60mm-robotics-bangladesh.html,Not confirmed,"Quantity and subtotal inferred from cart line total"
+,TOTAL,,,"10445",,,"Cart subtotal only; shipping and any unlisted parts excluded"
