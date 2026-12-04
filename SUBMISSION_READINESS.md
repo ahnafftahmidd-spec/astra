@@ -1,6 +1,6 @@
 # ASTRA submission readiness
 
-**Status: not yet submission-complete.** The repository now documents the CAD screenshots, the absence of a PCB, the USD BOM conversion, and an automated per-part STEP export pipeline. The STEP pipeline still needs a successful Actions run before its outputs can be treated as verified.
+**Status: not yet submission-complete.** The repository documents the available CAD screenshots, the absence of a PCB, the USD BOM conversion, and a verified automated per-part STEP export. The STEP export workflow completed successfully on 2026-12-04 and generated all 13 expected files.
 
 ## Repository and documentation
 
@@ -10,14 +10,15 @@
 - [x] README clearly states that no pin-accurate schematic exists yet.
 - [x] BOM uses USD columns and records the exchange-rate basis for the converted total.
 - [x] GitHub Actions includes a FreeCAD-based STEP export for 13 individual modeled parts.
-- [ ] Confirm the Actions run successfully creates and verifies all 13 STEP files.
+- [x] Confirmed successful Actions run creates and verifies all 13 STEP files: [workflow run](https://github.com/ahnafftahmidd-spec/astra/actions/runs/47344942812).
 - [x] MIT license is present.
 
 ## CAD exports
 
 - [x] OpenSCAD source files for the assembly and individual modeled parts are in `CAD/`.
-- [x] STEP export macro added at `scripts/export_step.FCMacro`.
-- [ ] Download and inspect the STEP artifact from a successful Actions run.
+- [x] STEP export macro at `scripts/export_step.FCMacro`.
+- [x] Successful workflow produced the `astra-cad-exports-and-report` artifact containing STL, STEP, and reports.
+- [ ] Download and inspect the STEP artifact locally.
 - [ ] Confirm the STEP files open correctly in a separate CAD application.
 - [ ] Confirm whether the submission accepts faceted STEP geometry; these are mesh-derived STEP exports, not native parametric solids.
 
@@ -49,4 +50,4 @@
 
 ## Important interpretation
 
-A mesh validation pass checks geometry data integrity, not mechanical fit, structural strength, hinge function, electrical safety, or real-world performance. The project should be presented honestly as a design-stage CAD project until the relevant physical tests are completed.
+A mesh validation pass checks geometry data integrity, not mechanical fit, structural strength, hinge function, electrical safety, or real-world performance. The STEP files are faceted mesh-derived exports, not native parametric solids. The project should be presented honestly as a design-stage CAD project until the relevant physical tests are completed.
