@@ -1,72 +1,91 @@
-```text
-          ___                             .-.     
-         (   )                           /    \
-  .---.   | | .-.    ___ .-.     .---.   | .`. ;  
- / .-, \  | |/   \  (   )   \   / .-, \  | |(___) 
-(__) ; |  |  .-. .   |  .-. .  (__) ; |  | |_     
-  .'\`  |  | |  | |   | |  | |    .'\`  | (   __)   
- / .'| |  | |  | |   | |  | |   / .'| |  | |      
-| /  | |  | |  | |   | |  | |  | /  | |  | |      
-; |  ; |  | |  | |   | |  | |  ; |  ; |  | |      
-' `-'  |  | |  | |   | |  | |  ' `-'  |  | |      
-`.__.'_. (___)(___) (___)(___) `.__.'_. (___)
-```
-
 # ASTRA
 
-ASTRA is a CubeSat-inspired tabletop project. I am designing it around a small spacecraft-style body, two folding solar wings, electronics trays, and a solar-tracking head.
+ASTRA is a CubeSat-inspired tabletop demonstrator concept. The design combines a central spacecraft-style bus, two folding solar-panel wings, internal electronics trays, and a camera / tracking-head concept. The CAD is authored in OpenSCAD.
 
-The CAD is made in OpenSCAD. The project is still at the design stage, so the parts and electronics have not all been tested in a physical build.
+**Project status:** design-stage CAD prototype. The current repository contains editable source and a browser-based STL viewer. The physical assembly, electronics integration, folding clearances, and print fit have not yet been independently verified.
 
-## Project files
+## Project links
 
-- `CAD/` — OpenSCAD source files.
-- `STL/astra_v4_premium_nopodium.stl` — exported full-assembly model.
-- `Documentation/BOM.csv` — parts list and the prices from my shopping cart.
-- `Documentation/Fastener_Schedule.csv` — planned screws, pins, and fasteners.
-- `Documentation/Assembly_Guide.md` — current assembly outline.
-- `Documentation/Print_Settings.md` — starting print settings.
-- `Documentation/Hardware_Architecture.md` — current electronics plan.
-- `Documentation/Open_Issues.md` — things that still need checking.
-- `SUBMISSION_READINESS.md` — work left before submission.
+- **CAD Studio:** [Open ASTRA CAD Studio](https://ahnafftahmidd-spec.github.io/astra/)
+- **Source repository:** [GitHub](https://github.com/ahnafftahmidd-spec/astra)
+- **Issues:** [Report a problem](https://github.com/ahnafftahmidd-spec/astra/issues)
 
-## Open the model
+## Repository map
 
-I made a browser-based viewer for the STL:
+| Path | Contents |
+|---|---|
+| `CAD/` | OpenSCAD source files and assembly variants |
+| `STL/` | STL exports and final assembly export |
+| `Documentation/BOM.csv` | Planned components and shopping-cart prices |
+| `Documentation/Fastener_Schedule.csv` | Planned fasteners |
+| `Documentation/Assembly_Guide.md` | Current assembly sequence and caveats |
+| `Documentation/Print_Settings.md` | Starting print settings; not yet print-qualified |
+| `Documentation/Hardware_Architecture.md` | Planned electronics architecture |
+| `Documentation/Open_Issues.md` | Known unresolved design and verification items |
+| `Documentation/Media_Checklist.md` | Required project imagery |
+| `SUBMISSION_READINESS.md` | Submission checklist and verification status |
+| `AI_DISCLOSURE.md` | AI-use disclosure |
 
-[Open ASTRA CAD Studio](https://ahnafftahmidd-spec.github.io/astra/)
+## CAD and model files
 
-You can also download the [assembly STL](STL/astra_v4_premium_nopodium.stl) or open the editable files in `CAD/`.
+The preferred no-podium assembly source is:
 
-## View the CAD source
+`CAD/astra_v4_premium_nopodium.scad`
 
-1. Install OpenSCAD.
-2. Download or clone this repository.
-3. Open `CAD/astra_v4_premium_nopodium.scad`.
-4. Keep the other CAD files in the same folder so the includes work.
-5. Check the dimensions and assumptions before printing anything.
+It includes the supporting CAD files, so keep the files in `CAD/` together when opening it in OpenSCAD.
 
-The OpenSCAD source has not yet been compiled and checked by me. The STL in this repository is an assembly export; individual part exports still need to be checked.
+The previous committed assembly export is:
 
-## Current design notes
+`STL/astra_v4_premium_nopodium.stl`
 
-- The solar wings are designed to fold by hand.
+A newer candidate STL was checked outside the repository. Its measured bounds are **1310 × 180.7 × 201 mm**, with 28,250 triangles. It is watertight and has consistent face winding. The candidate still needs to be committed at:
+
+`STL/astra_v4_premium_nopodium_FINAL.stl`
+
+Until that exact file appears in the repository, do not assume the newest candidate is available to reviewers from GitHub.
+
+### Open the model in ASTRA CAD Studio
+
+1. Open [ASTRA CAD Studio](https://ahnafftahmidd-spec.github.io/astra/).
+2. Choose **Open STL**.
+3. Select the assembly STL from the `STL/` directory.
+4. Use the camera presets, fit-to-view, mesh statistics, and capture-view controls.
+
+The viewer loads the selected local STL in the browser. STL does not preserve assembly hierarchy or reliably encode units; dimensions shown by the viewer are in the STL's numeric units, assumed to be millimetres for this project.
+
+## Build and validate
+
+Install OpenSCAD and Python 3, then install the validation dependency:
+
+```bash
+python -m pip install trimesh
+```
+
+On Linux or macOS, export the printable parts and no-podium assembly with:
+
+```bash
+bash scripts/export_stl.sh
+python3 scripts/validate_stl.py
+```
+
+The GitHub Actions workflow runs the same export and mesh-validation process on pushes and pull requests. Generated STL files and the validation report are also uploaded as a workflow artifact.
+
+A passing mesh check confirms basic mesh properties only. It does **not** prove that parts fit, hinges move freely, fasteners align, electronics fit, or the model is safe and reliable to print.
+
+## Design notes and limitations
+
+- The solar wings are intended to fold by hand.
 - The MG996R servos are intended for the tracking mechanism, not for folding the wings.
-- The hinge design uses printed knuckles and 3 mm pins.
-- Some board dimensions and mounting spaces are still assumptions. I need to compare them with the actual components.
+- The hinge concept uses printed knuckles and 3 mm pins.
+- Several board envelopes and mounting clearances are still assumptions.
+- The lock-bar mounting holes, tray retention, and some USB / cable clearances remain unresolved.
+- The electronics architecture is a plan, not a completed wiring diagram or tested system.
+- The BOM reflects a shopping cart. Ownership is not confirmed, prices may change, and shipping or missing hardware may not be included.
+- There is no custom PCB or completed firmware in this repository.
+- No completed physical prototype or independent fit test is claimed.
 
-## Electronics
-
-The BOM is based on the items and prices in my shopping cart. I have marked ownership as unconfirmed because a cart does not show which parts I already own. Prices can change, and shipping is not included.
-
-The electronics layout is still a plan. The controller connections, power rails, solar-panel wiring, battery setup, and servo supply need to be worked out and tested. There is no custom PCB or firmware included in this repository at the moment.
-
-## What still needs work
-
-I still need to compile the CAD, check the fit and folding movement, finish the wiring diagram, and add real screenshots of the design. The current limitations are listed in [Open Issues](Documentation/Open_Issues.md).
-
-This is a design-stage project, not a completed or tested physical prototype.
+See [Known Open Issues](Documentation/Open_Issues.md), [Submission Readiness](SUBMISSION_READINESS.md), and [the assembly guide](Documentation/Assembly_Guide.md) before printing or evaluating the design.
 
 ## AI use
 
-I used AI tools for parts of the research, CAD and website development, debugging, and documentation. I made the project decisions and directed the work, but AI-assisted output still needs to be checked. The full details are in [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+AI tools assisted with parts of the research, CAD development, website / viewer development, debugging, and documentation. The project direction and design decisions were made by the author. AI-assisted outputs still require human review and verification. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) for the disclosure.
