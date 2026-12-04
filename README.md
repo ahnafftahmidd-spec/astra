@@ -1,3 +1,17 @@
+
+```text
+          ___                             .-.     
+         (   )                           /    \   
+  .---.   | | .-.    ___ .-.     .---.   | .`. ;  
+ / .-, \  | |/   \  (   )   \   / .-, \  | |(___) 
+(__) ; |  |  .-. .   |  .-. .  (__) ; |  | |_     
+  .'`  |  | |  | |   | |  | |    .'`  | (   __)   
+ / .'| |  | |  | |   | |  | |   / .'| |  | |      
+| /  | |  | |  | |   | |  | |  | /  | |  | |      
+; |  ; |  | |  | |   | |  | |  ; |  ; |  | |      
+' `-'  |  | |  | |   | |  | |  ' `-'  |  | |      
+`.__.'_. (___)(___) (___)(___) `.__.'_. (___)
+```
 # ASTRA - Autonomous Space Power System (tabletop demonstrator)
 
 CubeSat-inspired bus with two manually folding 4-panel solar wings, modular electronics trays,
