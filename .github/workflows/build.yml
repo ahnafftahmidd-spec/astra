@@ -1,7 +1,14 @@
 name: build-and-validate
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - 'STEP/**'
+  pull_request:
+  workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
   stl-and-step:
     runs-on: ubuntu-24.04
@@ -16,7 +23,7 @@ jobs:
           sudo apt-get install -y freecad
           pip install trimesh numpy networkx
           freecadcmd --version
-      - name: Export STLs
+      - name: Export assembly and all individual component STLs
         run: xvfb-run -a bash scripts/export_stl.sh
       - name: Validate meshes
         run: python3 scripts/validate_stl.py
@@ -24,12 +31,26 @@ jobs:
         run: xvfb-run -a freecadcmd scripts/export_step.FCMacro
       - name: Verify STEP outputs
         run: |
-          test "$(find STEP -maxdepth 1 -name '*.step' | wc -l)" -eq 13
+          test "$(find STEP -maxdepth 1 -name '*.step' | wc -l)" -eq 25
+          grep -q "Expected components: 25" STEP/EXPORT_REPORT.txt
+          grep -q "Created (25):" STEP/EXPORT_REPORT.txt
           grep -q "Failed: none" STEP/EXPORT_REPORT.txt
+      - name: Commit generated STEP files to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STEP/*.step STEP/EXPORT_REPORT.txt
+          if git diff --cached --quiet; then
+            echo "STEP files are already up to date."
+          else
+            git commit -m "Add generated STEP files for all 25 ASTRA components"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: astra-cad-exports-and-report
+          name: astra-25-component-cad-exports-and-report
           path: |
             STL/*.stl
             STEP/*.step
