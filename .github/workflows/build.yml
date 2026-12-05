@@ -45,6 +45,7 @@ jobs:
             echo "STEP files are already up to date."
           else
             git commit -m "Add generated STEP files for all 25 ASTRA components"
+            git pull --rebase origin main
             git push
           fi
       - uses: actions/upload-artifact@v4
