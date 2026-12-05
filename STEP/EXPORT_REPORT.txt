@@ -1,0 +1,5 @@
+ASTRA per-component STEP export report
+Expected components: 25
+Format: faceted STEP BREP converted from STL meshes
+Created (25): bus_shell, bus_lid, accent_ring, tray, cam_cradle, horn_plate_01, horn_plate_02, root_bracket_01, root_bracket_02, lock_plate_01, lock_plate_02, lock_plate_03, lock_plate_04, lock_plate_05, lock_plate_06, bezel, instrument_plate, panel_A_01, panel_A_02, panel_A_03, panel_A_04, panel_B_01, panel_B_02, panel_B_03, panel_B_04
+Failed: none
