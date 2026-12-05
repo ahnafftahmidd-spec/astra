@@ -47,22 +47,22 @@ Open the interactive [ASTRA CAD Studio](https://ahnafftahmidd-spec.github.io/ast
 
 The preferred no-podium assembly source is:
 
-`CAD/astra_v4_premium_nopodium.scad`
+`CAD/astra_v4_premium_nopodium2nd.scad`
 
 Keep the supporting files in `CAD/` together when opening it in OpenSCAD.
 
-The automated export workflow generates the individual modeled parts as STL files and converts them to STEP files:
+The automated export workflow generates the assembly plus **25 separate component STL files and 25 separate STEP files** from the latest self-contained source. The individual STEP files are:
 
-- Panel frames: `panel_root`, `panel_mid`, `panel_tip`
-- Hinge test part: `hinge_test`
-- Bus parts: `bus_shell`, `bus_lid`
-- Internal trays: `tray_a`, `tray_b`
-- Tracking assembly parts: `tracking_head`, `base`
-- Details: `stow_clip`, `lock_bar`, `bezel`
+- Main bus: `bus_shell.step`, `bus_lid.step`
+- Bus details: `accent_ring.step`, `tray.step`, `cam_cradle.step`
+- Servo/hinge hardware: `horn_plate_01.step`, `horn_plate_02.step`, `root_bracket_01.step`, `root_bracket_02.step`
+- Panel locking hardware: `lock_plate_01.step` through `lock_plate_06.step`
+- Camera details: `bezel.step`, `instrument_plate.step`
+- Solar-panel carriers: `panel_A_01.step` through `panel_A_04.step`, and `panel_B_01.step` through `panel_B_04.step`
 
-**STEP format note:** these STEP files are faceted BREP conversions from the exported STL meshes. They carry the exported geometry, but do not restore the original OpenSCAD feature history or become fully parametric CAD solids.
+The repeated-numbered files are separate exported instances of the repeated components in the print layout. On a successful run on `main`, GitHub Actions commits the generated STEP files into `STEP/` and also publishes the `astra-25-component-cad-exports-and-report` artifact.
 
-To obtain the generated STEP and STL files, open the latest successful [GitHub Actions run](https://github.com/ahnafftahmidd-spec/astra/actions/workflows/build.yml) and download the `astra-cad-exports-and-report` artifact. The workflow verifies that all 13 individual STEP files were created.
+**STEP format note:** these STEP files are faceted BREP conversions from the exported STL meshes. They preserve the exported mesh geometry, but do not restore the original OpenSCAD feature history or become fully parametric CAD solids.
 
 ## Build and validate locally
 
@@ -79,7 +79,7 @@ bash scripts/export_stl.sh
 python3 scripts/validate_stl.py
 ```
 
-The per-part STEP conversion uses the FreeCAD macro:
+The per-part STEP conversion uses the FreeCAD macro and exports all 25 individual components:
 
 ```bash
 freecadcmd scripts/export_step.FCMacro
